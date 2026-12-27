@@ -5,6 +5,7 @@
 <title>Сквозь кольца</title>
 <meta name="claude:search" content="Космический 3D-шутер на шести языках (русский, English, Deutsch, українська, español, français): игрок ведёт бело-оранжевый истребитель сквозь кольца-ворота в поле астероидов возле планеты с кольцами и сбивает красные корабли, собирает кристаллы, улучшает и красит корабли в гараже и ставит рекорды. Аркада, полёт от третьего лица, управление пальцем, мышью или геймпадом. Есть задание дня, спецприёмы кораблей, усиления и четыре места.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="preload" as="image" href="art.webp">
 <style>@font-face{font-family:'Onest Variable';font-weight:100 900;src:url(onest-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Onest Variable';font-weight:100 900;src:url(onest-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}</style>
 <style>@font-face{font-family:Unb;font-weight:200 900;src:url(unbounded-latin-wght-normal.woff2) format('woff2')}
@@ -68,7 +69,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #boostB{width:74px;height:74px;right:calc(var(--r) + 14px);bottom:calc(var(--b) + 116px);border-color:var(--gold);color:var(--gold)}
 #specB{width:74px;height:74px;right:calc(var(--r) + 104px);bottom:calc(var(--b) + 8px);font-size:13px;font-weight:700;border-color:#ffffff59;background:conic-gradient(#58dcff80 var(--k,0%),#0b122070 0);text-shadow:0 1px 4px #000}
 #edgeB{width:64px;height:64px;right:calc(var(--r) + 109px);bottom:calc(var(--b) + 98px);background:#0b122070;border-color:#ffffff59}#edgeB.on{background:#ff8a3d99;border-color:#ffc27a}#edgeB.need{border-color:#ffb054;color:#ffb054;animation:nd .6s ease-in-out infinite alternate}@keyframes nd{to{box-shadow:0 0 26px #ff8a3d;transform:scale(1.12)}}
-.pc #edgeB{right:calc(var(--r) + 90px);bottom:calc(var(--b) + 13px)}.pc #edgeB::after{content:'Q';position:absolute;top:-24px;font-size:15px;font-weight:700}
+.pc #edgeB,.pc #specB{pointer-events:none}.pc #edgeB{right:calc(var(--r) + 90px);bottom:calc(var(--b) + 13px)}.pc #edgeB::after{content:'Q';position:absolute;top:-24px;font-size:15px;font-weight:700}
 #specB.ok{border-color:#58dcff;box-shadow:0 0 14px #58dcff90}
 .pc #specB{right:var(--r)}
 .pc #specB::after{content:'E';position:absolute;top:-24px;font-size:15px}
@@ -89,6 +90,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <div id="mx"><span id="mul">×1</span><div class="bar"><i id="mulI"></i></div></div>
     <div id="cr"><svg width="13" height="18" fill="#58dcff"><path d="M6.5 0 13 9l-6.5 9L0 9z"/></svg><span id="cry">0</span></div><div id="feed"></div></div>
   <div id="boss" hidden><span id="bossN"></span><div class="bar"><i id="bossI"></i></div></div>
+  <div id="qh" class="qs"></div>
   <div id="pw"><span id="pS" style="--c:#59b4ff" hidden>Щит</span><span id="pT" style="--c:#ff9a3c" hidden>Тройной</span><span id="pW" style="--c:#c58cff" hidden>Замедление</span></div>
   <div id="sp"><div class="v"><span id="v">0</span> <small>км/с</small></div>
     <div><div class="lab"><span id="htL">Нагрев пушек</span><b id="htV"></b></div><div class="bar"><i id="ht"></i></div></div>
@@ -106,6 +108,14 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:600px){#cap b{margin-top:26px}#cap span{max-width:56vw}#cap{max-width:none}}
 @media(min-width:700px){#boss{top:calc(var(--t) + 10px)!important}}
 @media(min-aspect-ratio:1/1){#hangar{background:linear-gradient(90deg,#0b1220e6 20%,#0b122000 55%)!important}}
+#ovN{padding:14px 16px;border-radius:14px;background:#16233d99;border:1px solid #ffffff24;color:#ffcf8f}#ovF{display:flex;gap:10px;margin-top:10px}#ovF .btn{min-height:46px;flex:none;padding:0 18px}.tab .me{color:#ffc27a;font-weight:700}
+.mis{background:linear-gradient(140deg,#1b2a4699,#0a1326b3);border:1px solid #ffffff24;border-radius:18px;padding:14px 18px 16px}.mis h3{margin:0 0 4px;font:700 17px/1.2 Unb,sans-serif;letter-spacing:-.02em}
+#menu .mis{position:absolute;right:max(var(--r),3.4vw);top:calc(var(--t) + 62px);width:min(27vw,390px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:cd .6s .2s cubic-bezier(.2,.8,.2,1) backwards}
+.q{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:9px 0 0;font-size:14.5px;line-height:1.25;font-weight:600}.q b{color:#7fe4ff;font-weight:700}.q b::after{content:" ♦";font-size:.8em}.q .pg{align-self:center}.q small{font-size:12.5px;color:#c4cfde;font-variant-numeric:tabular-nums;white-space:nowrap}
+#qh{display:none}@media(min-width:1181px) and (min-height:600px){.pc #qh{display:block;position:absolute;left:var(--l);bottom:var(--b);width:min(16vw,250px);opacity:.85}.pc #qh .q{font-size:12.5px;gap:3px 8px;padding-top:7px}.pc #qh .q small{font-size:11.5px}.pc #qh .pg{height:4px}.pc #pw{bottom:calc(var(--b) + 176px)}}
+#toast{position:fixed;left:50%;top:calc(var(--t) + 70px);transform:translate(-50%,-160px);z-index:5;display:flex;align-items:center;gap:14px;max-width:min(92vw,560px);padding:14px 22px;border-radius:16px;background:#101c33f2;border:1px solid #58dcff80;box-shadow:0 14px 44px #000a,0 0 34px #58dcff33;font-size:16px;font-weight:600;pointer-events:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.15)}#toast.in{transform:translate(-50%,0)}#toast b{font:800 20px/1 Unb,sans-serif;color:#7fe4ff}#toast svg{flex:none}
+.vol{cursor:default;gap:16px}.vol span{flex:1}.vol em{min-width:3.4em;text-align:right;color:var(--gold)!important}.vol input{-webkit-appearance:none;appearance:none;width:min(42%,190px);height:30px;background:none;margin:0;cursor:pointer;touch-action:none}.vol input::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:linear-gradient(90deg,#ff7a2a,#ffb054 var(--p),#ffffff2e var(--p))}.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7.500px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0008}.vol input::-moz-range-track{height:7px;border-radius:4px;background:#ffffff2e}.vol input::-moz-range-progress{height:7px;border-radius:4px;background:#ff8a3d}.vol input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}.vol input:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+@media(max-width:700px){#menu{overflow:auto!important}#menu .mis{position:static;width:auto;flex:none}.hero{flex:none}}@media(max-height:560px){#menu .mis{display:none}}
 .tab{font-size:16px;font-variant-numeric:tabular-nums}.tab div{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #ffffff1f}.tab span:first-child{flex:1}.tab span:last-child:not(:first-child){font-weight:700;min-width:64px;text-align:right}
 #ovS{font-size:clamp(52px,17vw,84px);font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--gold);font-variant-numeric:tabular-nums}
 #over,#recs{justify-content:safe center;gap:14px}h3{margin:14px 0 2px;font-size:20px}
@@ -124,7 +134,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 button:disabled{opacity:.5;cursor:default}
 .scr{position:fixed;inset:0;overflow:auto;touch-action:pan-y;padding:calc(var(--t) + 8px) var(--r) calc(var(--b) + 8px) var(--l);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 #menu{padding:var(--t) max(var(--r),3.4vw) max(var(--b),2.6vh) max(var(--l),4.4vw);gap:2vh;overflow:hidden;background:linear-gradient(90deg,#040a16e0,#050c1a80 34%,#050c1a00 62%),linear-gradient(#0000 58%,#040a16d9)}
-.top{display:flex;justify-content:flex-end;gap:10px}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:10px}.ava{margin-right:auto;border-radius:14px;box-shadow:0 4px 20px #ff6a1c4d}
 .chip{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:14px;background:#0c162999;border:1px solid #ffffff26;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:16px;font-weight:600;transition:.2s}.chip.sq{width:46px;padding:0;justify-content:center}button.chip:hover,.chip.on{background:#ffffff33;border-color:#ffffff80}
 .hero{margin:auto 0;padding:1vh 0;transform:translate(calc(var(--mx,0)*-10px),calc(var(--my,0)*-7px))}
 .logo{margin:0;font-family:Unb,sans-serif;font-size:clamp(38px,min(6.6vw,12.5vh),118px);line-height:1;letter-spacing:-.045em;max-width:none;color:#fff}
@@ -165,10 +175,19 @@ h2{margin:0;font-size:36px;line-height:1.05;font-weight:700}
 #keys{font-size:15px;color:var(--dim);margin:0 0 14px}
 .opt{display:flex;align-items:center;justify-content:space-between;min-height:48px;width:100%;padding:0;font-size:17px;font-weight:500;border-bottom:1px solid #ffffff26;text-align:left}
 .opt em{font-style:normal;font-weight:700;color:var(--dim)}.opt[aria-pressed=true] em{color:var(--gold)}
-#load{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;font-size:20px;font-weight:600;text-align:center;padding:24px;transition:opacity .5s;background:radial-gradient(ellipse at 50% 40%,#14233b,#04070c 75%)}#load.rdy{cursor:pointer}#load p{margin:26px 0 0}#load.rdy p{font:600 clamp(15px,1.500vw,20px)/1.3 Unb,sans-serif;color:#ffb66e;animation:pls 2s ease-in-out infinite}@keyframes pls{50%{opacity:.45}}#load>div{position:relative;display:grid;place-items:center;width:min(86vw,86vh);aspect-ratio:1;align-content:center}#load>div>svg{position:absolute;inset:0;width:100%;height:100%;animation:rot 14s linear infinite}#load .logo .a{margin:auto}#load .logo{font-size:clamp(34px,min(7.500vw,11vh),100px)}@keyframes rot{to{transform:rotate(360deg)}}
+#load{position:fixed;inset:0;overflow:hidden;background:#120a16;transition:opacity .5s;display:flex;align-items:center;padding:24px max(24px,6vw);font-size:20px;font-weight:600}
+#load>i{position:absolute}.la1{inset:-60px;background:url(art.webp) center/cover;filter:blur(38px) brightness(.55) saturate(1.1)}
+.la2{top:50%;right:-3vw;height:max(108vh,62vw);aspect-ratio:1;transform:translateY(-50%);background:url(art.webp) center/cover;-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%);mask-image:linear-gradient(90deg,#0000,#000 34%);animation:ar 16s ease-in-out infinite alternate}@keyframes ar{to{transform:translateY(-51.5%) scale(1.06) rotate(-1.2deg)}}
+.la3{inset:0;background:linear-gradient(90deg,#0d0711f2,#0d0711a6 34%,#0d071100 62%),linear-gradient(#0000 70%,#0d0711b3)}
+.lb{position:relative;display:grid;gap:clamp(26px,5vh,48px);justify-items:start}#load .logo{font-size:clamp(40px,min(8.200vw,15vh),150px)}
+#loadB{position:relative;display:flex;align-items:center;gap:18px;color:#ead9cf;font-size:18px}#loadB svg{display:none}
+#load:not(.rdy) #loadB::before{content:"";width:22px;height:22px;border-radius:50%;border:3px solid #ffffff33;border-top-color:#ff9a4d;animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+#load.rdy{cursor:pointer}#load.rdy #loadB{min-width:min(78vw,330px);min-height:84px;justify-content:space-between;padding:0 30px;border-radius:20px;color:#1a0a02;background:linear-gradient(100deg,#ff6a1c,#ffb054);font:800 clamp(24px,3.6vh,32px)/1 Unb,sans-serif;letter-spacing:-.02em;box-shadow:0 10px 50px #ff6a1c80,inset 0 1px 0 #ffffff80;transition:transform .25s;animation:bin .5s cubic-bezier(.2,.8,.2,1) both}#load.rdy #loadB svg{display:block}#load.rdy:hover #loadB{transform:translateX(8px)}@keyframes bin{from{opacity:0;transform:translateY(20px)}}
+@media(max-aspect-ratio:1/1){#load{align-items:flex-end;padding-bottom:max(48px,env(safe-area-inset-bottom))}.la2{right:50%;top:0;transform:translateX(50%);height:min(74vh,130vw);-webkit-mask-image:linear-gradient(#000 60%,#0000);mask-image:linear-gradient(#000 60%,#0000);animation:none}.la3{background:linear-gradient(#0000 34%,#0d0711e6 74%)}}
 </style>
 <main id="menu" class="scr" hidden>
-  <div class="top"><span class="chip"><svg width="12" height="17" viewBox="0 0 11 16" fill="#58dcff"><path d="M5.5 0 11 8l-5.5 8L0 8z"/></svg><b id="crM">0</b></span><button class="chip" id="langB"></button><button class="chip sq" id="setB" aria-label="Настройки"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button><button class="chip sq" id="quit" aria-label="Выход" hidden><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8M6.5 6.8a8 8 0 1 0 11 0"/></svg></button></div>
+  <div class="top"><img class="ava" src="icon-192.png" alt="" width="52" height="52"><span class="chip"><svg width="12" height="17" viewBox="0 0 11 16" fill="#58dcff"><path d="M5.5 0 11 8l-5.5 8L0 8z"/></svg><b id="crM">0</b></span><button class="chip" id="langB"></button><button class="chip sq" id="setB" aria-label="Настройки"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button><button class="chip sq" id="quit" aria-label="Выход" hidden><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8M6.5 6.8a8 8 0 1 0 11 0"/></svg></button></div>
+  <div class="mis"><h3>Миссии</h3><div class="qs"></div></div>
   <div class="hero"><h1 class="logo"></h1><p id="best"></p>
     <button class="cta" id="play"><span class="ct"><span>Лететь</span><small id="playI"></small></span><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></button></div>
   <div class="cards">
@@ -178,10 +197,11 @@ h2{margin:0;font-size:36px;line-height:1.05;font-weight:700}
   <p id="keys"></p>
 </main>
 <section id="pause" class="scr dimmed" hidden><h2>Пауза</h2>
-  <div class="ml"><button class="mi" id="resume"><span>Дальше</span></button><button class="mi" id="setP"><span>Настройки</span></button><button class="mi red" id="toMenu"><span>В меню</span></button></div></section>
+  <div class="ml"><button class="mi" id="resume"><span>Дальше</span></button><button class="mi" id="setP"><span>Настройки</span></button><button class="mi red" id="toMenu"><span>В меню</span></button></div><div class="mis"><h3>Миссии</h3><div class="qs"></div></div></section>
 <section id="over" class="scr dimmed" hidden><div><h2 id="ovT">Корабль сбит</h2><div id="ovS">0</div><p id="ovP"></p><p id="ovM2"></p></div>
   <div><div id="ovR" class="tab"></div><p id="ovC" style="margin:10px 0 0"></p></div>
-  <div class="row"><button class="btn go" id="again">Ещё раз</button><button class="btn" id="ovCode">Вызвать друга</button><button class="btn" id="ovH">Гараж</button><button class="btn" id="ovM">В меню</button></div></section>
+  <div id="ovN" hidden><b id="ovL" aria-live="polite"></b><form id="ovF"><input class="fld" id="ovI" maxlength="16" placeholder="Твоё имя" aria-label="Твоё имя" autocomplete="off"><button class="btn" type="submit">Сохранить</button></form></div>
+  <div class="row"><button class="btn go" id="again">Ещё раз</button><button class="btn" id="ovH">Гараж</button><button class="btn" id="ovM">В меню</button></div></section>
 <section id="hangar" class="scr" hidden>
   <div class="hd"><h2>Гараж</h2><span class="cry"><svg width="13" height="18" fill="#58dcff"><path d="M6.5 0 13 9l-6.5 9L0 9z"/></svg><span id="crH">0</span></span></div>
   <div class="bot"><div class="hd"><button class="ar" id="hL" aria-label="Предыдущий корабль">‹</button><div style="flex:1;text-align:center"><h2 id="hN"></h2><small id="hC" style="color:var(--dim);font-size:14px"></small></div><button class="ar" id="hR" aria-label="Следующий корабль">›</button></div>
@@ -190,13 +210,14 @@ h2{margin:0;font-size:36px;line-height:1.05;font-weight:700}
     <div id="ups"></div>
     <div id="gp2"><div id="pnt"></div><div class="hd" style="min-height:48px"><b id="pN" style="font-size:18px"></b><button class="btn" id="pB" style="min-height:46px"></button></div></div>
     <div class="row" style="margin-top:12px"><button class="btn go" id="hGo">Лететь</button><button class="btn" id="hX">В меню</button></div></div></section>
-<section id="recs" class="scr dimmed" hidden><h2>Рекорды</h2><div class="seg"><button id="tab0">Обычная игра</button><button id="tab1">Задание дня</button></div><p id="tabN" style="margin:0"></p><div id="recT" class="tab"></div>
-  <div id="netW" hidden><h3>Все игроки</h3><div id="netT" class="tab"></div></div>
-  <div style="display:grid;gap:10px"><h3>Вызов другу</h3><input class="fld" id="nameI" maxlength="16" placeholder="Твоё имя" aria-label="Твоё имя" autocomplete="off"><button class="btn" id="codeB">Скопировать код с моим рекордом</button><input class="fld" id="codeOut" readonly hidden aria-label="Твой код"><div class="row" style="flex-wrap:nowrap"><input class="fld" id="codeI" placeholder="Код от друга" aria-label="Код от друга" autocomplete="off"><button class="btn" id="codeA" style="flex:none;padding:0 16px">Добавить</button></div><p id="codeN" style="margin:0;color:var(--gold)" aria-live="polite"></p></div>
+<section id="recs" class="scr dimmed" hidden><h2>Рекорды</h2><div class="seg"><button id="tab0">Обычная игра</button><button id="tab1">Задание дня</button></div><p id="tabN" style="margin:0"></p>
+  <div id="netW" hidden><label style="display:block;margin:0 0 6px"><small style="color:var(--dim);font-size:14px">Имя увидят все игроки</small><input class="fld" id="nameI" maxlength="16" placeholder="Твоё имя" autocomplete="off" style="margin-top:6px"></label><h3>Все игроки</h3><div id="netT" class="tab"></div></div>
+  <div><h3>Мои полёты</h3><div id="recT" class="tab"></div></div>
   <div><h3>За что дают очки</h3><div id="recP" class="tab"></div><p>Каждые 4 удачных действия подряд поднимают множитель, максимум ×8. Он умножает всё. Удар или промах мимо кольца сбрасывает его до ×1.</p><h3>Медали</h3><div id="recM" class="tab"></div></div><button class="btn go" id="recX">Готово</button></section>
 <section id="sett" class="scr dimmed" hidden><h2>Настройки</h2><div><h3 style="margin-top:0">Язык</h3><div id="langs"></div></div><div id="opts"></div><button class="btn go" id="setX">Готово</button></section>
-<div id="load"><div><svg viewBox="0 0 200 200" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="100" r="96" stroke="#ffffff1f"/><path d="M100 4a96 96 0 0 1 83 48" stroke="#ff7a2a" stroke-width="2.500"/><path d="M100 196a96 96 0 0 1-83-48" stroke="#58dcff" stroke-width="2.500"/><circle cx="100" cy="100" r="89" stroke="#ffffff33" stroke-width="3" stroke-dasharray=".1 13.88"/></svg><div class="logo"></div><p id="loadT">Собираю корабль и астероиды…</p></div></div>
+<div id="toast" role="status"><svg width="16" height="23" viewBox="0 0 11 16" fill="#58dcff"><path d="M5.5 0 11 8l-5.500 8L0 8z"/></svg><span id="toA"></span><b id="toB"></b></div>
+<div id="load"><i class="la1"></i><i class="la2"></i><i class="la3"></i><div class="lb"><div class="logo"></div><div id="loadB"><span id="loadT">Собираю корабль и астероиды…</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.500l6.500 6.500-6.500 6.500"/></svg></div></div></div>
 
-<script src="platform.js"></script><script src="game.js"></script>
+<script src="platform.js"></script><script>addEventListener("load",()=>setTimeout(()=>{const s=document.createElement("script");s.src="game.js";document.body.append(s)},60))</script>
 </body>
 </html>

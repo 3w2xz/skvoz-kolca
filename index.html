@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Сквозь кольца</title>
-<meta name="claude:search" content="Космический 3D-шутер на русском: игрок ведёт бело-оранжевый истребитель сквозь кольца-ворота в поле астероидов возле планеты с кольцами и сбивает красные корабли, собирает кристаллы, улучшает и красит корабли в гараже и ставит рекорды. Аркада, полёт от третьего лица, управление пальцем, мышью или геймпадом. Есть задание дня, спецприёмы кораблей, усиления и четыре места.">
+<meta name="claude:search" content="Космический 3D-шутер на шести языках (русский, English, Deutsch, українська, español, français): игрок ведёт бело-оранжевый истребитель сквозь кольца-ворота в поле астероидов возле планеты с кольцами и сбивает красные корабли, собирает кристаллы, улучшает и красит корабли в гараже и ставит рекорды. Аркада, полёт от третьего лица, управление пальцем, мышью или геймпадом. Есть задание дня, спецприёмы кораблей, усиления и четыре места.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>@font-face{font-family:'Onest Variable';font-weight:100 900;src:url(onest-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Onest Variable';font-weight:100 900;src:url(onest-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}</style>
@@ -93,6 +93,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </div>
 
 <style>
+@media(max-width:600px){#cap b{margin-top:26px}#cap span{max-width:56vw}#cap{max-width:none}}
 @media(min-width:700px){#boss{top:calc(var(--t) + 10px)!important}}
 @media(min-aspect-ratio:1/1){#hangar{background:linear-gradient(90deg,#0b1220e6 20%,#0b122000 55%)!important}}
 .tab{font-size:16px;font-variant-numeric:tabular-nums}.tab div{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #ffffff1f}.tab span:first-child{flex:1}.tab span:last-child:not(:first-child){font-weight:700;min-width:64px;text-align:right}
@@ -108,6 +109,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #hS{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;font-size:14px;margin:12px 0}#hangar{touch-action:none;cursor:grab}#hangar .bot{cursor:default}
 #pnt{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:6px 0 10px}.sw{aspect-ratio:1;border-radius:10px;border:2px solid #ffffff40}.sw[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 #hL2{margin:0 0 12px;font-size:16px}#hL2 div{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff26}#hL2 span{flex:1}#hL2 b{width:14px;color:#ff9a5a}#hL2 em{font-style:normal;font-weight:700}#hL2 .ok b,#hL2 .ok em{color:#7dffa8}#hN.lk{color:#8fd0ff}
+#langs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#langs button{min-height:46px;border-radius:10px;background:#ffffff1f;font-size:16px}#langs [aria-pressed=true]{background:#fff;color:#0b1220}
 .pips{display:flex;gap:4px;margin-top:5px}.pips u{width:26px;height:5px;border-radius:3px;background:#ffffff33}.pips .on{background:#58dcff}#hS i{transition:width .3s}
 #ups .opt{min-height:62px;padding:6px 0 8px}.up small{display:block;font-size:13px;color:var(--dim);font-weight:500}.up em{color:#58dcff!important}
 button:disabled{opacity:.5;cursor:default}
@@ -131,12 +133,12 @@ h2{margin:0;font-size:36px;line-height:1.05;font-weight:700}
 <main id="menu" class="scr" hidden>
   <div><h1>Сквозь кольца</h1><p id="best"></p></div>
   <div><p id="keys"></p>
-    <div class="row"><button class="btn go" id="play">Лететь</button><button class="btn" id="dayB">Задание дня <small id="dayI"></small></button><button class="btn" id="hangB"><span class="cry">Гараж <svg width="11" height="16" fill="#58dcff"><path d="M5.5 0 11 8l-5.5 8L0 8z"/></svg><span id="crM">0</span></span></button><button class="btn" id="recB">Рекорды</button><button class="btn" id="setB">Настройки</button><button class="btn" id="quit" hidden>Выход</button></div></div>
+    <div class="row"><button class="btn go" id="play">Лететь</button><button class="btn" id="dayB">Задание дня <small id="dayI"></small></button><button class="btn" id="hangB"><span class="cry">Гараж <svg width="11" height="16" fill="#58dcff"><path d="M5.5 0 11 8l-5.5 8L0 8z"/></svg><span id="crM">0</span></span></button><button class="btn" id="recB">Рекорды</button><button class="btn" id="setB">Настройки</button><button class="btn" id="langB"></button><button class="btn" id="quit" hidden>Выход</button></div></div>
 </main>
 <section id="pause" class="scr dimmed" hidden><h2>Пауза</h2>
   <div class="row"><button class="btn go" id="resume">Дальше</button><button class="btn" id="setP">Настройки</button><button class="btn" id="toMenu">В меню</button></div></section>
 <section id="over" class="scr dimmed" hidden><div><h2 id="ovT">Корабль сбит</h2><div id="ovS">0</div><p id="ovP"></p><p id="ovM2"></p></div>
-  <div id="ovR" class="tab"></div><p id="ovC"></p>
+  <div><div id="ovR" class="tab"></div><p id="ovC" style="margin:10px 0 0"></p></div>
   <div class="row"><button class="btn go" id="again">Ещё раз</button><button class="btn" id="ovCode">Вызвать друга</button><button class="btn" id="ovH">Гараж</button><button class="btn" id="ovM">В меню</button></div></section>
 <section id="hangar" class="scr" hidden>
   <div class="hd"><h2>Гараж</h2><span class="cry"><svg width="13" height="18" fill="#58dcff"><path d="M6.5 0 13 9l-6.5 9L0 9z"/></svg><span id="crH">0</span></span></div>
@@ -150,7 +152,7 @@ h2{margin:0;font-size:36px;line-height:1.05;font-weight:700}
   <div id="netW" hidden><h3>Все игроки</h3><div id="netT" class="tab"></div></div>
   <div style="display:grid;gap:10px"><h3>Вызов другу</h3><input class="fld" id="nameI" maxlength="16" placeholder="Твоё имя" aria-label="Твоё имя" autocomplete="off"><button class="btn" id="codeB">Скопировать код с моим рекордом</button><input class="fld" id="codeOut" readonly hidden aria-label="Твой код"><div class="row" style="flex-wrap:nowrap"><input class="fld" id="codeI" placeholder="Код от друга" aria-label="Код от друга" autocomplete="off"><button class="btn" id="codeA" style="flex:none;padding:0 16px">Добавить</button></div><p id="codeN" style="margin:0;color:var(--gold)" aria-live="polite"></p></div>
   <div><h3>За что дают очки</h3><div id="recP" class="tab"></div><p>Каждые 4 удачных действия подряд поднимают множитель, максимум ×8. Он умножает всё. Удар или промах мимо кольца сбрасывает его до ×1.</p><h3>Медали</h3><div id="recM" class="tab"></div></div><button class="btn go" id="recX">Готово</button></section>
-<section id="sett" class="scr dimmed" hidden><h2>Настройки</h2><div id="opts"></div><button class="btn go" id="setX">Готово</button></section>
+<section id="sett" class="scr dimmed" hidden><h2>Настройки</h2><div><h3 style="margin-top:0">Язык</h3><div id="langs"></div></div><div id="opts"></div><button class="btn go" id="setX">Готово</button></section>
 <div id="load">Собираю корабль и астероиды…</div>
 
 <script src="platform.js"></script><script src="game.js"></script>

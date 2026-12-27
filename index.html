@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Сквозь кольца</title>
-<meta name="claude:search" content="Космический 3D-шутер на русском: игрок ведёт бело-оранжевый истребитель сквозь кольца-ворота в поле астероидов возле планеты с кольцами и сбивает красные корабли, собирает кристаллы, прокачивает корабли в ангаре и ставит рекорды. Аркада, полёт от третьего лица, управление пальцем, мышью или геймпадом. Есть задание дня, спецприёмы кораблей, усиления и четыре места.">
+<meta name="claude:search" content="Космический 3D-шутер на русском: игрок ведёт бело-оранжевый истребитель сквозь кольца-ворота в поле астероидов возле планеты с кольцами и сбивает красные корабли, собирает кристаллы, улучшает и красит корабли в гараже и ставит рекорды. Аркада, полёт от третьего лица, управление пальцем, мышью или геймпадом. Есть задание дня, спецприёмы кораблей, усиления и четыре места.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>@font-face{font-family:'Onest Variable';font-weight:100 900;src:url(onest-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Onest Variable';font-weight:100 900;src:url(onest-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}</style>
@@ -105,8 +105,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .seg{display:flex;gap:8px}.seg button{flex:1;font-size:16px;min-height:44px;border-radius:10px;background:#ffffff1f}.seg [aria-pressed=true]{background:#fff;color:#0b1220}
 .fld{width:100%;min-height:46px;border-radius:10px;border:1px solid #ffffff59;background:#0b1220;color:#fff;font-size:16px;font-weight:500;font-family:inherit;padding:0 12px;user-select:text;-webkit-user-select:text}
 .ar{width:50px;height:50px;border-radius:50%;background:#ffffff24;font-size:24px}
-#hS{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;font-size:13px;margin:10px 0}#hS i{transition:width .3s}
-.up{min-height:42px}.up small{display:block;font-size:13px;color:var(--dim);font-weight:500}.up em{color:#58dcff!important}
+#hS{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;font-size:14px;margin:12px 0}#hangar{touch-action:none;cursor:grab}#hangar .bot{cursor:default}
+#pnt{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:6px 0 10px}.sw{aspect-ratio:1;border-radius:10px;border:2px solid #ffffff40}.sw[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.pips{display:flex;gap:4px;margin-top:5px}.pips u{width:26px;height:5px;border-radius:3px;background:#ffffff33}.pips .on{background:#58dcff}#hS i{transition:width .3s}
+#ups .opt{min-height:62px;padding:6px 0 8px}.up small{display:block;font-size:13px;color:var(--dim);font-weight:500}.up em{color:#58dcff!important}
 button:disabled{opacity:.5;cursor:default}
 .scr{position:fixed;inset:0;overflow:auto;touch-action:pan-y;padding:calc(var(--t) + 8px) var(--r) calc(var(--b) + 8px) var(--l);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 #menu{background:linear-gradient(#0b122099,#0b122000 34%,#0b122000 58%,#0b1220d9)}
@@ -128,17 +130,20 @@ h2{margin:0;font-size:36px;line-height:1.05;font-weight:700}
 <main id="menu" class="scr" hidden>
   <div><h1>Сквозь кольца</h1><p id="best"></p></div>
   <div><p id="keys"></p>
-    <div class="row"><button class="btn go" id="play">Лететь</button><button class="btn" id="dayB">Задание дня <small id="dayI"></small></button><button class="btn" id="hangB"><span class="cry">Ангар <svg width="11" height="16" fill="#58dcff"><path d="M5.5 0 11 8l-5.5 8L0 8z"/></svg><span id="crM">0</span></span></button><button class="btn" id="recB">Рекорды</button><button class="btn" id="setB">Настройки</button><button class="btn" id="quit" hidden>Выход</button></div></div>
+    <div class="row"><button class="btn go" id="play">Лететь</button><button class="btn" id="dayB">Задание дня <small id="dayI"></small></button><button class="btn" id="hangB"><span class="cry">Гараж <svg width="11" height="16" fill="#58dcff"><path d="M5.5 0 11 8l-5.5 8L0 8z"/></svg><span id="crM">0</span></span></button><button class="btn" id="recB">Рекорды</button><button class="btn" id="setB">Настройки</button><button class="btn" id="quit" hidden>Выход</button></div></div>
 </main>
 <section id="pause" class="scr dimmed" hidden><h2>Пауза</h2>
   <div class="row"><button class="btn go" id="resume">Дальше</button><button class="btn" id="setP">Настройки</button><button class="btn" id="toMenu">В меню</button></div></section>
 <section id="over" class="scr dimmed" hidden><div><h2 id="ovT">Корабль сбит</h2><div id="ovS">0</div><p id="ovP"></p><p id="ovM2"></p></div>
   <div id="ovR" class="tab"></div><p id="ovC"></p>
-  <div class="row"><button class="btn go" id="again">Ещё раз</button><button class="btn" id="ovCode">Вызвать друга</button><button class="btn" id="ovH">Ангар</button><button class="btn" id="ovM">В меню</button></div></section>
+  <div class="row"><button class="btn go" id="again">Ещё раз</button><button class="btn" id="ovCode">Вызвать друга</button><button class="btn" id="ovH">Гараж</button><button class="btn" id="ovM">В меню</button></div></section>
 <section id="hangar" class="scr" hidden>
-  <div class="hd"><h2>Ангар</h2><span class="cry"><svg width="13" height="18" fill="#58dcff"><path d="M6.5 0 13 9l-6.5 9L0 9z"/></svg><span id="crH">0</span></span></div>
-  <div class="bot"><div class="hd"><button class="ar" id="hL" aria-label="Предыдущий корабль">‹</button><div style="flex:1;text-align:center"><h2 id="hN"></h2><p id="hA" style="margin:2px 0 0;font-size:15px"></p><p id="hSp" style="margin:2px 0 0;font-size:15px;color:#58dcff;font-weight:600"></p></div><button class="ar" id="hR" aria-label="Следующий корабль">›</button></div>
-    <div id="hS"></div><button class="btn" id="hB" style="width:100%;min-height:46px"></button><div id="ups"></div>
+  <div class="hd"><h2>Гараж</h2><span class="cry"><svg width="13" height="18" fill="#58dcff"><path d="M6.5 0 13 9l-6.5 9L0 9z"/></svg><span id="crH">0</span></span></div>
+  <div class="bot"><div class="hd"><button class="ar" id="hL" aria-label="Предыдущий корабль">‹</button><div style="flex:1;text-align:center"><h2 id="hN"></h2><small id="hC" style="color:var(--dim);font-size:14px"></small></div><button class="ar" id="hR" aria-label="Следующий корабль">›</button></div>
+    <div class="seg" style="margin:10px 0"><button id="gt0">Корабль</button><button id="gt1">Улучшить</button><button id="gt2">Покрасить</button></div>
+    <div id="gp0"><p id="hA" style="margin:0;font-size:16px"></p><p id="hSp" style="margin:4px 0 0;font-size:16px;color:#58dcff;font-weight:600"></p><div id="hS"></div><button class="btn" id="hB" style="width:100%;min-height:48px"></button></div>
+    <div id="ups"></div>
+    <div id="gp2"><div id="pnt"></div><div class="hd" style="min-height:48px"><b id="pN" style="font-size:18px"></b><button class="btn" id="pB" style="min-height:46px"></button></div></div>
     <div class="row" style="margin-top:12px"><button class="btn go" id="hGo">Лететь</button><button class="btn" id="hX">В меню</button></div></div></section>
 <section id="recs" class="scr dimmed" hidden><h2>Рекорды</h2><div class="seg"><button id="tab0">Обычная игра</button><button id="tab1">Задание дня</button></div><p id="tabN" style="margin:0"></p><div id="recT" class="tab"></div>
   <div id="netW" hidden><h3>Все игроки</h3><div id="netT" class="tab"></div></div>

@@ -7,6 +7,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>@font-face{font-family:'Onest Variable';font-weight:100 900;src:url(onest-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Onest Variable';font-weight:100 900;src:url(onest-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}</style>
+<style>@font-face{font-family:Russo;src:url(russo-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Russo;src:url(russo-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}</style>
 <style>
 /* План: сама сцена — картинка; текст как в исходном ролике: крупный белый гротеск слева, жёлтый только для ускорения */
 :root{color-scheme:dark;--ink:#fff;--dim:#c9d0da;--gold:#ffd21f;--red:#ff4b36;--cy:#8fe9ff;--bg:#0b1220;
@@ -102,7 +104,6 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #hangar{justify-content:space-between;gap:8px;background:linear-gradient(#0b122080,#0b122000 25%,#0b122000 38%,#0b1220e6 56%)}
 #hangar .bot{width:min(100%,440px)}.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cry{display:inline-flex;gap:7px;align-items:center;font-weight:700;font-size:20px}
-#dayB{background:#ffd21f;color:#1a1400}#dayB small{display:block;font-size:13px;font-weight:600;margin-top:4px}
 .seg{display:flex;gap:8px}.seg button{flex:1;font-size:16px;min-height:44px;border-radius:10px;background:#ffffff1f}.seg [aria-pressed=true]{background:#fff;color:#0b1220}
 .fld{width:100%;min-height:46px;border-radius:10px;border:1px solid #ffffff59;background:#0b1220;color:#fff;font-size:16px;font-weight:500;font-family:inherit;padding:0 12px;user-select:text;-webkit-user-select:text}
 .ar{width:50px;height:50px;border-radius:50%;background:#ffffff24;font-size:24px}
@@ -114,9 +115,28 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #ups .opt{min-height:62px;padding:6px 0 8px}.up small{display:block;font-size:13px;color:var(--dim);font-weight:500}.up em{color:#58dcff!important}
 button:disabled{opacity:.5;cursor:default}
 .scr{position:fixed;inset:0;overflow:auto;touch-action:pan-y;padding:calc(var(--t) + 8px) var(--r) calc(var(--b) + 8px) var(--l);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-#menu{background:linear-gradient(#0b122099,#0b122000 34%,#0b122000 58%,#0b1220d9)}
-.dimmed{background:#0b1220c9;justify-content:center;align-items:flex-start}
-.dimmed>*{width:min(100%,460px);margin-inline:auto}
+#menu{background:linear-gradient(90deg,#050c18ed,#06102099 34%,#06102020 58%,#0610 72%),linear-gradient(#0000 66%,#040a14cc);justify-content:flex-start;gap:clamp(14px,4.5vh,44px);padding-left:max(var(--l),6.5vw);padding-top:max(var(--t),7vh);overflow:hidden}
+#menu::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 40%,#ffd28c12 50%,#0000 60%);background-size:300% 100%;animation:sweep 9s linear infinite;pointer-events:none}@keyframes sweep{from{background-position:120% 0}to{background-position:-120% 0}}
+.logo{margin:0;font:400 clamp(44px,min(9vw,13vh),104px)/.92 Russo,sans-serif;letter-spacing:-.01em;max-width:none;color:#fff;text-shadow:0 .05em 0 #17456f,0 .1em 0 #0007,0 .16em .3em #0009;animation:lg .7s cubic-bezier(.2,1.4,.4,1) both}
+.logo span{display:block;white-space:nowrap}.logo svg{width:.95em;height:.95em;vertical-align:-.17em;margin-left:.16em;overflow:visible;filter:drop-shadow(0 0 .1em #f2a54199);animation:rg 16s linear infinite}@keyframes rg{to{transform:rotate(360deg)}}@keyframes lg{from{opacity:0;transform:translateY(-.3em) scale(.94)}}
+#best{margin-top:16px;max-width:26em}
+.ml{counter-reset:mi;width:min(100%,500px);padding-left:18px;border-left:3px solid #ff8a3d99}
+.mi{counter-increment:mi;position:relative;z-index:0;display:flex;align-items:center;gap:14px;width:100%;min-height:clamp(44px,7.4vh,62px);padding:0 18px;font:400 clamp(19px,3.5vh,28px)/1.1 Russo,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-align:left;color:#edf2f8;text-shadow:0 1px 6px #000a;animation:mIn .45s ease-out both;transition:color .15s;overflow:hidden}
+.mi::after{content:"\203A";font-size:1.2em;opacity:0;transform:translateX(-8px);transition:.2s}.mi>span{flex:1;transition:transform .2s}
+.mi>span::before{content:counter(mi,decimal-leading-zero);font-size:.55em;opacity:.55;margin-right:1em;vertical-align:.22em}
+.mi::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:4px;background:linear-gradient(90deg,#ff7a2a,#ffb45c);transform:scaleX(0);transform-origin:left;transition:transform .22s cubic-bezier(.3,.8,.3,1);box-shadow:0 4px 16px #ff8a3d4d}
+.mi.on{color:#10192a;text-shadow:none}.mi.on::before{transform:none}.mi.on::after{opacity:1;transform:none}.mi.on>span{transform:translateX(6px)}.mi:active{transform:scale(.98)}
+.mi.red.on{color:#fff}.mi.red.on::before{background:linear-gradient(90deg,#c0342f,#ff5a45)}.mi:focus-visible{outline:none}
+.mi small{font:600 15px/1 'Onest Variable',Onest,sans-serif;text-transform:none;letter-spacing:0;color:#dfe6ef}.mi.on small{color:#10192a}.mi.on small svg{fill:#0b4a72}
+.mi:nth-child(2){animation-delay:.06s}.mi:nth-child(3){animation-delay:.12s}.mi:nth-child(4){animation-delay:.18s}.mi:nth-child(5){animation-delay:.24s}.mi:nth-child(6){animation-delay:.3s}@keyframes mIn{from{opacity:0;transform:translateX(-24px)}}
+.pill{position:absolute;right:var(--r);top:var(--t);z-index:2;min-height:44px;padding:0 20px;border-radius:24px;background:#060e1c99;border:1.5px solid #ff8a3d80;font:400 16px/1 Russo,sans-serif}.pill:hover,.pill.on{border-color:#ffb45c;background:#ff8a3d40}
+.mbr{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:26px;padding:12px var(--r) max(12px,env(safe-area-inset-bottom)) max(var(--l),6.5vw);border-top:1px solid #ffffff1a;background:linear-gradient(#0000,#0007)}.mbr #keys{flex:1;margin:0;max-width:none;font-size:14px}
+.hk{display:flex;align-items:center;gap:8px;font:400 16px/1 Russo,sans-serif;white-space:nowrap}kbd{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:6px;background:#e9eef5;color:#0b1422;font:700 14px/1 system-ui,sans-serif}kbd.ok{background:#ff9a45}
+@media(max-width:700px){#menu{justify-content:space-between;padding-bottom:104px;padding-left:var(--l);background:linear-gradient(#050c18cc,#0610 36%,#0610 46%,#050c18e6 74%)}.hk{display:none}.mbr{padding-left:var(--l)}.logo{font-size:min(13vw,60px)}#best{margin-top:12px}.pill{display:none}.mi{font-size:19px;gap:8px;padding:0 12px}.mi small{font-size:13px}}
+@media(max-height:480px){#menu{gap:10px;padding-top:12px}.mi{min-height:38px;font-size:17px}#best,.mbr{display:none}.logo{font-size:min(8vw,44px)}}
+.dimmed{background:linear-gradient(90deg,#050c18f2,#061020d9 40%,#06102066 68%,#06102033);justify-content:safe center;align-items:flex-start;padding-left:max(var(--l),6.5vw)}
+.dimmed>*{width:min(100%,480px)}.dimmed>h2,#hangar .hd h2,#ovT{font-family:Russo,sans-serif;font-weight:400;color:#ffa24d}.dimmed h3{font-family:Russo,sans-serif;font-weight:400}
+@media(max-width:700px){.dimmed{background:#0b1220d9}}
 h1{margin:0;font-size:clamp(46px,14vw,96px);line-height:.95;font-weight:800;letter-spacing:-.03em;max-width:7em}
 h2{margin:0;font-size:36px;line-height:1.05;font-weight:700}
 .scr p{margin:8px 0 0;font-size:17px;max-width:32em;color:#eef2f7}
@@ -128,15 +148,16 @@ h2{margin:0;font-size:36px;line-height:1.05;font-weight:700}
 #keys{font-size:15px;color:var(--dim);margin:0 0 14px}
 .opt{display:flex;align-items:center;justify-content:space-between;min-height:48px;width:100%;padding:0;font-size:17px;font-weight:500;border-bottom:1px solid #ffffff26;text-align:left}
 .opt em{font-style:normal;font-weight:700;color:var(--dim)}.opt[aria-pressed=true] em{color:var(--gold)}
-#load{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;font-size:20px;font-weight:600;text-align:center;padding:24px;transition:opacity .5s}
+#load{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;font-size:20px;font-weight:600;text-align:center;padding:24px;transition:opacity .5s;background:radial-gradient(ellipse at 50% 40%,#14233b,#04070c 75%)}#load.rdy{cursor:pointer}#load p{margin:26px 0 0}#load.rdy p{font:400 clamp(15px,2.4vw,22px)/1.3 Russo,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#ffa24d;animation:pls 2s ease-in-out infinite}@keyframes pls{50%{opacity:.45}}#load .logo{font-size:clamp(40px,8vw,96px)}
 </style>
 <main id="menu" class="scr" hidden>
-  <div><h1>Сквозь кольца</h1><p id="best"></p></div>
-  <div><p id="keys"></p>
-    <div class="row"><button class="btn go" id="play">Лететь</button><button class="btn" id="dayB">Задание дня <small id="dayI"></small></button><button class="btn" id="hangB"><span class="cry">Гараж <svg width="11" height="16" fill="#58dcff"><path d="M5.5 0 11 8l-5.5 8L0 8z"/></svg><span id="crM">0</span></span></button><button class="btn" id="recB">Рекорды</button><button class="btn" id="setB">Настройки</button><button class="btn" id="langB"></button><button class="btn" id="quit" hidden>Выход</button></div></div>
+  <button class="pill" id="langB"></button>
+  <div><h1 class="logo"></h1><p id="best"></p></div>
+  <div class="ml"><button class="mi" id="play"><span>Лететь</span></button><button class="mi" id="dayB"><span>Задание дня</span><small id="dayI"></small></button><button class="mi" id="hangB"><span>Гараж</span><small class="cry"><svg width="11" height="16" fill="#58dcff"><path d="M5.5 0 11 8l-5.5 8L0 8z"/></svg><b id="crM">0</b></small></button><button class="mi" id="recB"><span>Рекорды</span></button><button class="mi" id="setB"><span>Настройки</span></button><button class="mi red" id="quit" hidden><span>Выход</span></button></div>
+  <div class="mbr"><p id="keys"></p><span class="hk"><kbd>↑↓</kbd><span>Выбор</span></span><span class="hk"><kbd class="ok">↵</kbd><span>Выбрать</span></span></div>
 </main>
 <section id="pause" class="scr dimmed" hidden><h2>Пауза</h2>
-  <div class="row"><button class="btn go" id="resume">Дальше</button><button class="btn" id="setP">Настройки</button><button class="btn" id="toMenu">В меню</button></div></section>
+  <div class="ml"><button class="mi" id="resume"><span>Дальше</span></button><button class="mi" id="setP"><span>Настройки</span></button><button class="mi red" id="toMenu"><span>В меню</span></button></div></section>
 <section id="over" class="scr dimmed" hidden><div><h2 id="ovT">Корабль сбит</h2><div id="ovS">0</div><p id="ovP"></p><p id="ovM2"></p></div>
   <div><div id="ovR" class="tab"></div><p id="ovC" style="margin:10px 0 0"></p></div>
   <div class="row"><button class="btn go" id="again">Ещё раз</button><button class="btn" id="ovCode">Вызвать друга</button><button class="btn" id="ovH">Гараж</button><button class="btn" id="ovM">В меню</button></div></section>
@@ -153,7 +174,7 @@ h2{margin:0;font-size:36px;line-height:1.05;font-weight:700}
   <div style="display:grid;gap:10px"><h3>Вызов другу</h3><input class="fld" id="nameI" maxlength="16" placeholder="Твоё имя" aria-label="Твоё имя" autocomplete="off"><button class="btn" id="codeB">Скопировать код с моим рекордом</button><input class="fld" id="codeOut" readonly hidden aria-label="Твой код"><div class="row" style="flex-wrap:nowrap"><input class="fld" id="codeI" placeholder="Код от друга" aria-label="Код от друга" autocomplete="off"><button class="btn" id="codeA" style="flex:none;padding:0 16px">Добавить</button></div><p id="codeN" style="margin:0;color:var(--gold)" aria-live="polite"></p></div>
   <div><h3>За что дают очки</h3><div id="recP" class="tab"></div><p>Каждые 4 удачных действия подряд поднимают множитель, максимум ×8. Он умножает всё. Удар или промах мимо кольца сбрасывает его до ×1.</p><h3>Медали</h3><div id="recM" class="tab"></div></div><button class="btn go" id="recX">Готово</button></section>
 <section id="sett" class="scr dimmed" hidden><h2>Настройки</h2><div><h3 style="margin-top:0">Язык</h3><div id="langs"></div></div><div id="opts"></div><button class="btn go" id="setX">Готово</button></section>
-<div id="load">Собираю корабль и астероиды…</div>
+<div id="load"><div><div class="logo"></div><p id="loadT">Собираю корабль и астероиды…</p></div></div>
 
 <script src="platform.js"></script><script src="game.js"></script>
 </body>

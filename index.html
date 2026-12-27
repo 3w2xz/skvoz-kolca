@@ -107,6 +107,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .ar{width:50px;height:50px;border-radius:50%;background:#ffffff24;font-size:24px}
 #hS{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;font-size:14px;margin:12px 0}#hangar{touch-action:none;cursor:grab}#hangar .bot{cursor:default}
 #pnt{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:6px 0 10px}.sw{aspect-ratio:1;border-radius:10px;border:2px solid #ffffff40}.sw[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+#hL2{margin:0 0 12px;font-size:16px}#hL2 div{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff26}#hL2 span{flex:1}#hL2 b{width:14px;color:#ff9a5a}#hL2 em{font-style:normal;font-weight:700}#hL2 .ok b,#hL2 .ok em{color:#7dffa8}#hN.lk{color:#8fd0ff}
 .pips{display:flex;gap:4px;margin-top:5px}.pips u{width:26px;height:5px;border-radius:3px;background:#ffffff33}.pips .on{background:#58dcff}#hS i{transition:width .3s}
 #ups .opt{min-height:62px;padding:6px 0 8px}.up small{display:block;font-size:13px;color:var(--dim);font-weight:500}.up em{color:#58dcff!important}
 button:disabled{opacity:.5;cursor:default}
@@ -141,7 +142,7 @@ h2{margin:0;font-size:36px;line-height:1.05;font-weight:700}
   <div class="hd"><h2>Гараж</h2><span class="cry"><svg width="13" height="18" fill="#58dcff"><path d="M6.5 0 13 9l-6.5 9L0 9z"/></svg><span id="crH">0</span></span></div>
   <div class="bot"><div class="hd"><button class="ar" id="hL" aria-label="Предыдущий корабль">‹</button><div style="flex:1;text-align:center"><h2 id="hN"></h2><small id="hC" style="color:var(--dim);font-size:14px"></small></div><button class="ar" id="hR" aria-label="Следующий корабль">›</button></div>
     <div class="seg" style="margin:10px 0"><button id="gt0">Корабль</button><button id="gt1">Улучшить</button><button id="gt2">Покрасить</button></div>
-    <div id="gp0"><p id="hA" style="margin:0;font-size:16px"></p><p id="hSp" style="margin:4px 0 0;font-size:16px;color:#58dcff;font-weight:600"></p><div id="hS"></div><button class="btn" id="hB" style="width:100%;min-height:48px"></button></div>
+    <div id="gp0"><p id="hA" style="margin:0;font-size:16px"></p><p id="hSp" style="margin:4px 0 0;font-size:16px;color:#58dcff;font-weight:600"></p><div id="hS"></div><div id="hL2" hidden></div><button class="btn" id="hB" style="width:100%;min-height:48px"></button></div>
     <div id="ups"></div>
     <div id="gp2"><div id="pnt"></div><div class="hd" style="min-height:48px"><b id="pN" style="font-size:18px"></b><button class="btn" id="pB" style="min-height:46px"></button></div></div>
     <div class="row" style="margin-top:12px"><button class="btn go" id="hGo">Лететь</button><button class="btn" id="hX">В меню</button></div></div></section>

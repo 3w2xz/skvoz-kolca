@@ -17,8 +17,8 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 @media(display-mode:standalone),(display-mode:fullscreen){html,body,canvas{height:100vh}}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 'Onest Variable',Onest,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 'Onest Variable',Onest,system-ui,sans-serif;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+canvas{touch-action:none;position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:600 17px/1 inherit;font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 [hidden]{display:none!important}
@@ -129,7 +129,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .seg{display:flex;gap:8px}.seg button{flex:1;font-size:16px;min-height:44px;border-radius:10px;background:#ffffff1f}.seg [aria-pressed=true]{background:#fff;color:#0b1220}
 .fld{width:100%;min-height:46px;border-radius:10px;border:1px solid #ffffff59;background:#0b1220;color:#fff;font-size:16px;font-weight:500;font-family:inherit;padding:0 12px;user-select:text;-webkit-user-select:text}
 .ar{width:50px;height:50px;border-radius:50%;background:#ffffff24;font-size:24px}
-#hS{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;font-size:14px;margin:12px 0}#hangar{touch-action:none;cursor:grab}#hangar .bot{cursor:default}
+#hS{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;font-size:14px;margin:12px 0}#hangar{overflow:hidden;cursor:grab}#hangar .bot{cursor:default}
 #pnt{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:6px 0 10px}.sw{aspect-ratio:1;border-radius:10px;border:2px solid #ffffff40}.sw[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 #hL2{margin:0 0 12px;font-size:16px}#hL2 div{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff26}#hL2 span{flex:1}#hL2 b{width:14px;color:#ff9a5a}#hL2 em{font-style:normal;font-weight:700}#hL2 .ok b,#hL2 .ok em{color:#7dffa8}#hN.lk{color:#8fd0ff}
 #langs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#langs button{min-height:46px;border-radius:10px;background:#ffffff1f;font-size:16px}#langs [aria-pressed=true]{background:#fff;color:#0b1220}
@@ -191,6 +191,12 @@ h2{margin:0;font-size:36px;line-height:1.05;font-weight:700}
 @media(max-width:700px){#menu .mis{order:3}.cta.on,.cta:hover,.cta.on:hover{transform:none!important}.ava{flex:none;width:44px;height:44px;margin:0}.top{gap:8px}.top .chip{padding:0 14px;flex:none}.top .chip.sq{padding:0}#langB{display:none}#who{flex:1;margin:0}#tut{top:calc(var(--t) + 172px)}}
 @media(max-height:480px){#tut{top:calc(var(--t) + 134px)}}
 @media(pointer:coarse){#menu .mis,.chip,.card,.scr{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+#hangar .bot{display:flex;flex-direction:column;flex:0 1 auto;min-height:0}#hangar .bot>*{flex:none}#hangar .gs{flex:0 1 auto!important;min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:10px;-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),#0000);mask-image:linear-gradient(#000 calc(100% - 16px),#0000)}.gs::-webkit-scrollbar{display:none}
+#hRow{flex-wrap:nowrap;margin-top:6px}#hRow .btn{min-height:50px;white-space:nowrap}#hB,#hGo{flex:1}#hB.buy{background:#ff5c22;color:#fff;font-weight:700;opacity:1}#hB.buy:disabled{background:#8a3a1e;color:#ffe3d6;opacity:1}#hL2{margin:8px 0 4px}
+@media(max-height:520px){#hangar{padding-top:var(--t)}#hangar>.hd h2{display:none}#hangar>.hd{position:absolute;right:max(var(--r),18px);top:var(--t)}#hangar .bot{height:100%;margin-top:0}#hangar .gs{flex:1 1 0!important}#hN{font-size:24px;margin:0}#hangar .ar{width:42px;height:42px}#hangar .bot .seg{margin:6px 0!important}#hangar .seg button{min-height:38px}#hS{gap:6px 14px;margin:8px 0}#hRow .btn{min-height:46px}}
+#hX{background:#1a2742e6}#hangar .seg button:not([aria-pressed=true]){background:#1a2742cc}#hangar .ar{background:#1a2742cc}
+@media(min-aspect-ratio:1/1){#hangar{background:linear-gradient(90deg,#0b1220f2 0,#0b1220d9 34%,#0b122000 62%)!important}}
+@media(max-aspect-ratio:1/1){#hangar{background:linear-gradient(#0b122080,#0b122000 22%,#0b1220a6 42%,#0b1220f2 60%)!important}}
 </style>
 <section id="nick" class="scr dimmed" hidden><h2>Придумай имя</h2><p style="margin:0">Оно будет в таблице рекордов. Поменять его можно в настройках раз в сутки.</p>
   <form id="nickF"><input class="fld" id="nickI" maxlength="16" required aria-label="Имя" autocomplete="off" spellcheck="false"><p id="nickE" role="alert"></p><button class="cta on" type="submit"><span class="ct"><span>Готово</span></span><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.500l6.500 6.500-6.500 6.500"/></svg></button></form></section>
@@ -215,10 +221,10 @@ h2{margin:0;font-size:36px;line-height:1.05;font-weight:700}
   <div class="hd"><h2>Гараж</h2><span class="cry"><svg width="13" height="18" fill="#58dcff"><path d="M6.5 0 13 9l-6.5 9L0 9z"/></svg><span id="crH">0</span></span></div>
   <div class="bot"><div class="hd"><button class="ar" id="hL" aria-label="Предыдущий корабль">‹</button><div style="flex:1;text-align:center"><h2 id="hN"></h2><small id="hC" style="color:var(--dim);font-size:14px"></small></div><button class="ar" id="hR" aria-label="Следующий корабль">›</button></div>
     <div class="seg" style="margin:10px 0"><button id="gt0">Корабль</button><button id="gt1">Улучшить</button><button id="gt2">Покрасить</button></div>
-    <div id="gp0"><p id="hA" style="margin:0;font-size:16px"></p><p id="hSp" style="margin:4px 0 0;font-size:16px;color:#58dcff;font-weight:600"></p><div id="hS"></div><div id="hL2" hidden></div><button class="btn" id="hB" style="width:100%;min-height:48px"></button></div>
+    <div class="gs"><div id="gp0"><p id="hA" style="margin:0;font-size:16px"></p><p id="hSp" style="margin:4px 0 0;font-size:16px;color:#58dcff;font-weight:600"></p><div id="hL2" hidden></div><div id="hS"></div></div>
     <div id="ups"></div>
-    <div id="gp2"><div id="pnt"></div><div class="hd" style="min-height:48px"><b id="pN" style="font-size:18px"></b><button class="btn" id="pB" style="min-height:46px"></button></div></div>
-    <div class="row" style="margin-top:12px"><button class="btn go" id="hGo">Лететь</button><button class="btn" id="hX">В меню</button></div></div></section>
+    <div id="gp2"><div id="pnt"></div><div class="hd" style="min-height:48px"><b id="pN" style="font-size:18px"></b><button class="btn" id="pB" style="min-height:46px"></button></div></div></div>
+    <div class="row" id="hRow"><button class="btn" id="hB"></button><button class="btn go" id="hGo">Лететь</button><button class="btn" id="hX">В меню</button></div></div></section>
 <section id="recs" class="scr dimmed" hidden><h2>Рекорды</h2><div class="seg"><button id="tab0">Обычная игра</button><button id="tab1">Задание дня</button></div><p id="tabN" style="margin:0"></p>
   <div id="netW" hidden><h3>Все игроки</h3><div id="netT" class="tab"></div></div>
   <div><h3>Мои полёты</h3><div id="recT" class="tab"></div></div>
